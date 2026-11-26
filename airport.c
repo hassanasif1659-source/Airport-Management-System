@@ -945,6 +945,7 @@ printf("Passenger: %s | Age: %d | Category: %s\n", paxName[p], paxAge[p], catNam
 // Hassan Zakai Day 4 (change seat)
 void changeseat() {
     int id, b = -1, f, oldrow, oldcol;
+        
 
     printf("\n--- Change Seat ---\n");
     printf("Enter Booking ID: ");
