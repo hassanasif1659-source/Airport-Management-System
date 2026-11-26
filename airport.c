@@ -838,6 +838,10 @@ void printReceipt(int b)
 {
     int p = findPassenger(bookingpax[b]);
     int f = findflight(bookingflight[b]);
+    if (p == -1 || f == -1) {
+        printf("Error: Passenger or Flight record missing for this booking!\n");
+        return;
+    }
 
     printf("\n========== TICKET RECEIPT ==========\n");
     printf("Booking ID   : %d\n", bookingId[b]);
@@ -941,6 +945,7 @@ printf("Passenger: %s | Age: %d | Category: %s\n", paxName[p], paxAge[p], catNam
 // Hassan Zakai Day 4 (change seat)
 void changeseat() {
     int id, b = -1, f, oldrow, oldcol;
+
     printf("\n--- Change Seat ---\n");
     printf("Enter Booking ID: ");
        if (scanf("%d", &id) != 1) { scanf("%*s"); id = -1; }
@@ -958,11 +963,20 @@ void changeseat() {
         return;
     }
 
-    f = findflight(bookingflight[b]);
+       f = findflight(bookingflight[b]);
+    if (f == -1) {
+        printf("Flight not found!\n");
+        return;
+    }
+    if (countfreeseats(f) == 0) {
+        printf("No free seats available on this flight to change!\n");
+        return;
+    }
+
+
     
     oldrow = bookingrow[b];
     oldcol = bookingcol[b];
-
     printf("Current seat: %d%c\n", oldrow + 1, 'A' + oldcol);
 
     allocateseat(f, &bookingrow[b], &bookingcol[b]);
@@ -1063,10 +1077,11 @@ void searchmenu()
 
         switch (choice)
         {
+ 
         case 1:
             searchflight();      // Zakai
             break;
-        case 2:
+        case 2:  
             searchPassenger();   // Ahmed
             break;
         case 3:
@@ -1149,9 +1164,9 @@ int main()
         return 0;
 
     loadcounters();
-    loadflights();      // Zakai Day 6
-    loadpassengers();   // Ahmed Day 6
-    loadbookings();     // Asif Day 6 (sab se aakhir mein)
+    loadflights();
+    loadpassengers();
+    loadbookings();   // Day 6 Hassan Asif
 
     do
     {
@@ -1164,13 +1179,13 @@ int main()
         {
         case 1:
             flightmenu();
-            saveCounters();
             saveflights();
+            saveCounters();
             break; // Hassan Zakai
         case 2:
             passengerMenu();
-            saveCounters();
             savepassengers();
+            saveCounters();
             break; // Ahmed
         case 3:
             bookticket();
@@ -1195,9 +1210,9 @@ int main()
             showPackages();
             break; // Ahmed
         case 0:
-            saveCounters();
             saveflights();
             savepassengers();
+            saveCounters();
             savebookings();
             printf("Goodbye!\n");
             break;
